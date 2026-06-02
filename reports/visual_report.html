@@ -1,0 +1,297 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Avito-like Product Funnel Analysis — Visual Report</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        line-height: 1.55;
+        color: #222;
+        max-width: 1100px;
+    }
+    h1, h2, h3 { color: #111; }
+    .lead {
+        font-size: 18px;
+        background: #f4f6f8;
+        padding: 16px 20px;
+        border-radius: 10px;
+    }
+    .card {
+        background: #fafafa;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 18px 0;
+    }
+    img {
+        max-width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin: 12px 0 28px 0;
+    }
+    .table {
+        border-collapse: collapse;
+        margin: 12px 0 24px 0;
+        width: 100%;
+        font-size: 14px;
+    }
+    .table th, .table td {
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+        padding: 8px;
+    }
+    .table th {
+        background: #f0f0f0;
+    }
+    .metric {
+        display: inline-block;
+        background: #eef3ff;
+        padding: 10px 14px;
+        border-radius: 8px;
+        margin: 6px 8px 6px 0;
+    }
+</style>
+</head>
+<body>
+<h1>Avito-like Product Funnel Analysis</h1>
+<p class="lead">
+Учебный продуктово-аналитический проект на синтетических данных классифайд-сервиса.
+Цель — найти узкие места в воронке от просмотра объявления до контакта с продавцом и сделки,
+а также оценить эффект изменения карточки объявления через A/B-тест.
+</p>
+
+<div class="card">
+<h2>Ключевые выводы</h2>
+<ol>
+<li>Самая большая потеря пользователей происходит на этапе перехода от просмотра объявления к контакту с продавцом.</li>
+<li>Категория «Недвижимость» имеет высокий средний чек, но более низкую конверсию в контакт и сделку.</li>
+<li>Desktop показывает более высокую конверсию в контакт по сравнению с mobile.</li>
+<li>Группа B в A/B-тесте показала uplift contact conversion: <b>18.07%</b>.</li>
+<li>p-value по z-test: <b>0.0000</b>. При p-value &lt; 0.05 эффект можно считать статистически значимым.</li>
+</ol>
+</div>
+
+<h2>Воронка продукта</h2>
+<img src="figures/01_funnel_unique_users.png" alt="Product funnel">
+<table class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>stage</th>
+      <th>users</th>
+      <th>conversion_from_previous</th>
+      <th>conversion_from_start</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>view_listing</td>
+      <td>5850</td>
+      <td>100.00%</td>
+      <td>100.00%</td>
+    </tr>
+    <tr>
+      <td>add_to_favorite</td>
+      <td>3781</td>
+      <td>64.63%</td>
+      <td>64.63%</td>
+    </tr>
+    <tr>
+      <td>contact_seller</td>
+      <td>3407</td>
+      <td>90.11%</td>
+      <td>58.24%</td>
+    </tr>
+    <tr>
+      <td>deal_completed</td>
+      <td>1176</td>
+      <td>34.52%</td>
+      <td>20.10%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Конверсия в контакт по категориям</h2>
+<img src="figures/02_contact_conversion_by_category.png" alt="Contact conversion by category">
+<table class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>category</th>
+      <th>listing_views</th>
+      <th>users</th>
+      <th>contact_conversion</th>
+      <th>deal_conversion</th>
+      <th>avg_price</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Электроника</td>
+      <td>5672</td>
+      <td>3680</td>
+      <td>28.60%</td>
+      <td>9.94%</td>
+      <td>25 429</td>
+    </tr>
+    <tr>
+      <td>Услуги</td>
+      <td>3686</td>
+      <td>2714</td>
+      <td>24.31%</td>
+      <td>6.29%</td>
+      <td>8 122</td>
+    </tr>
+    <tr>
+      <td>Авто</td>
+      <td>3911</td>
+      <td>2855</td>
+      <td>21.55%</td>
+      <td>3.89%</td>
+      <td>950 790</td>
+    </tr>
+    <tr>
+      <td>Одежда</td>
+      <td>5138</td>
+      <td>3477</td>
+      <td>19.95%</td>
+      <td>5.99%</td>
+      <td>3 489</td>
+    </tr>
+    <tr>
+      <td>Недвижимость</td>
+      <td>3593</td>
+      <td>2675</td>
+      <td>16.67%</td>
+      <td>1.17%</td>
+      <td>8 405 332</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Конверсия по устройствам</h2>
+<img src="figures/03_contact_conversion_by_device.png" alt="Contact conversion by device">
+<table class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>device</th>
+      <th>listing_views</th>
+      <th>users</th>
+      <th>contact_conversion</th>
+      <th>deal_conversion</th>
+      <th>avg_price</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>desktop</td>
+      <td>7953</td>
+      <td>4108</td>
+      <td>24.31%</td>
+      <td>6.85%</td>
+      <td>1 542 764</td>
+    </tr>
+    <tr>
+      <td>mobile</td>
+      <td>14047</td>
+      <td>5258</td>
+      <td>21.73%</td>
+      <td>5.36%</td>
+      <td>1 554 879</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>A/B-тест карточки объявления</h2>
+<p>
+В группе B смоделировано изменение интерфейса карточки объявления: более заметная кнопка контакта с продавцом.
+Основная метрика — contact conversion, то есть доля просмотров объявления, закончившихся контактом с продавцом.
+</p>
+<img src="figures/04_ab_test_contact_conversion.png" alt="AB test contact conversion">
+<table class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>experiment_group</th>
+      <th>views</th>
+      <th>contacts</th>
+      <th>contact_conversion</th>
+      <th>deals</th>
+      <th>deal_conversion</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>10969</td>
+      <td>2279</td>
+      <td>20.78%</td>
+      <td>596</td>
+      <td>5.43%</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>11031</td>
+      <td>2706</td>
+      <td>24.53%</td>
+      <td>702</td>
+      <td>6.36%</td>
+    </tr>
+  </tbody>
+</table>
+<table class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>metric</th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A contact conversion</td>
+      <td>2.077673e-01</td>
+    </tr>
+    <tr>
+      <td>B contact conversion</td>
+      <td>2.453087e-01</td>
+    </tr>
+    <tr>
+      <td>uplift</td>
+      <td>1.806893e-01</td>
+    </tr>
+    <tr>
+      <td>z_score</td>
+      <td>6.650640e+00</td>
+    </tr>
+    <tr>
+      <td>p_value</td>
+      <td>2.918221e-11</td>
+    </tr>
+    <tr>
+      <td>95% CI low, difference</td>
+      <td>2.649054e-02</td>
+    </tr>
+    <tr>
+      <td>95% CI high, difference</td>
+      <td>4.859212e-02</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Динамика view-to-contact conversion</h2>
+<img src="figures/05_daily_view_to_contact_rate.png" alt="Daily view-to-contact conversion">
+
+<h2>Средний чек по категориям</h2>
+<img src="figures/06_average_deal_amount_by_category.png" alt="Average deal amount by category">
+
+<div class="card">
+<h2>Продуктовые рекомендации</h2>
+<ul>
+<li>Улучшить карточку объявления на mobile: сделать контактное действие заметнее и проверить влияние на жалобы и качество контактов.</li>
+<li>Отдельно исследовать категории с высоким трафиком, но низкой конверсией в контакт.</li>
+<li>Для дорогих категорий добавить больше доверительных сигналов: рейтинг продавца, подробность объявления, наличие фото, история продавца.</li>
+<li>Раскатывать изменение группы B только при сохранении guardrail-метрик: deal conversion, жалобы, отмены, retention.</li>
+</ul>
+</div>
+</body>
+</html>

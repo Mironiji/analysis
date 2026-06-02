@@ -1,0 +1,8 @@
+metric,value
+A contact conversion,0.20776734433403227
+B contact conversion,0.2453086755507207
+uplift,0.18068927692665882
+z_score,6.65063956365474
+p_value,2.918221220227224e-11
+"95% CI low, difference",0.026490537810498427
+"95% CI high, difference",0.04859212462287843
